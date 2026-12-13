@@ -1,6 +1,11 @@
 name: Refresh Telegram feed
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/telegram.yml'
+      - 'scripts/telegram_feed.py'
   schedule:
     - cron: '17 */3 * * *'
 permissions:
